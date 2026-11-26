@@ -11,33 +11,37 @@ export const posts: Post[] = [
     readingTime: 5,
     author: {
       name: "Jake Canlas",
-      avatarUrl: "https://freesvg.org/img/bobo20150226a.png",
+      avatarUrl:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd7felfpj44Z-vOMMOGj0rcQzyO-QUqHmWNtfyYl-x-A&s=10",
     },
   },
   {
     id: 2,
     title: "The Corne Keyboard",
-    coverImage: "Corne keyboard here",
+    coverImage: "https://i.redd.it/mepgu0lcltud1.jpg",
     body: "test string for this post",
     date: "2026-11-05",
     tags: ["tech", "keyboards", "discussion"],
     readingTime: 10,
     author: {
       name: "Jake Canlas",
-      avatarUrl: "Random url for my avatar",
+      avatarUrl:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd7felfpj44Z-vOMMOGj0rcQzyO-QUqHmWNtfyYl-x-A&s=10",
     },
   },
   {
     id: 3,
     title: "An all wheel drive rally car is... a corolla!?",
-    coverImage: "Image of GR Corolla here",
+    coverImage:
+      "https://toyotacanada.scene7.com/is/image/toyotacanada/toyota-2026-gr-corolla-core-exterior-white-front-garage",
     body: "test string for this post",
     date: "2026-11-20",
     tags: ["cars", "engineering", "discussion"],
     readingTime: 15,
     author: {
       name: "Jake Canlas",
-      avatarUrl: "URL of Toyota GR Corolla here",
+      avatarUrl:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd7felfpj44Z-vOMMOGj0rcQzyO-QUqHmWNtfyYl-x-A&s=10",
     },
   },
 ];
