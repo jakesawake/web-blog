@@ -7,10 +7,10 @@ type AuthorBadgeProps = {
 
 export default function AuthorBadge({ author }: AuthorBadgeProps) {
   return (
-    <div>
+    <div className="flex items-center gap-2">
       <span>Author: {author.name}</span>
       <img
-        className="flex size-10"
+        className="size-8 rounded-2xl object-cover"
         src={author.avatarUrl || PLACEHOLDER_IMAGE}
         alt={`${author.name}'s avatar`}
       />
