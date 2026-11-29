@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+@theme {
+  --color-canvas: #040506;
+  --color-bg: #07080a;
+  --color-card: #101111;
+  --color-text: #ffffff;
+  --color-red: #ff6363;
+  --color-divider: #1f2937;
+}
