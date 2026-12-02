@@ -16,7 +16,7 @@ export const posts: Post[] = [
     coverImage: neovimImg,
     body: "Neovim lets you edit code quickly without lifting your hands from the keyboard, keeping you in a fast, uninterrupted flow. Find out how I use it in this post!",
     date: "2026-11-01",
-    tags: ["tech", "vim"],
+    tags: ["#Tech", "#Vim"],
     readingTime: 5,
     author: defaultAuthor,
   },
@@ -26,7 +26,7 @@ export const posts: Post[] = [
     coverImage: corneImg,
     body: "A Corne keyboard keeps every key within a single finger’s reach, drastically reducing hand strain and wrist movement. Find out where I got mine from in this post!",
     date: "2026-11-05",
-    tags: ["tech", "keyboards", "discussion"],
+    tags: ["#Tech", "#Keyboards", "#Discussion"],
     readingTime: 10,
     author: defaultAuthor,
   },
@@ -36,8 +36,12 @@ export const posts: Post[] = [
     coverImage: grCorollaImg,
     body: "A Toyota GR Corolla gives you rally-bred, turbocharged performance in a practical daily hatchback. Want to know how it's been living with mine? Check out this post!",
     date: "2026-11-20",
-    tags: ["cars", "engineering", "discussion"],
+    tags: ["#Cars", "#Engineering", "#Discussion"],
     readingTime: 15,
     author: defaultAuthor,
   },
 ];
+
+const uniqueTags = [...new Set(posts.flatMap((post) => post.tags ?? []))];
+
+export { uniqueTags };
