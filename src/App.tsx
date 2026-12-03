@@ -8,15 +8,13 @@ import { useState } from "react";
 function App() {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
-  const filteredPosts = posts.filter(
-    (post) => !selectedTags || post.tags?.includes(selectedTags),
+  const filteredPosts = posts.filter((post) =>
+    selectedTags.every((tag) => post.tags?.includes(tag)),
   );
 
-  function toggleTag(onTagToggle: string) {
+  function toggleTag(tag: string) {
     setSelectedTags((prev) =>
-      prev.includes(onTagToggle)
-        ? prev.filter((t) => t !== onTagToggle)
-        : [...prev, onTagToggle],
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
     );
   }
 
@@ -38,7 +36,7 @@ function App() {
       <TagFilter
         tags={uniqueTags}
         selectedTags={selectedTags}
-        onTagSelect={toggleTag}
+        onTagToggle={toggleTag}
         onClear={() => setSelectedTags([])}
       />
 
