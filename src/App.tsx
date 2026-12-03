@@ -6,11 +6,19 @@ import headshot from "./assets/XBASE-headshot.png";
 import { useState } from "react";
 
 function App() {
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
   const filteredPosts = posts.filter(
-    (post) => !selectedTag || post.tags?.includes(selectedTag),
+    (post) => !selectedTags || post.tags?.includes(selectedTags),
   );
+
+  function toggleTag(onTagToggle: string) {
+    setSelectedTags((prev) =>
+      prev.includes(onTagToggle)
+        ? prev.filter((t) => t !== onTagToggle)
+        : [...prev, onTagToggle],
+    );
+  }
 
   return (
     <Layout>
@@ -29,9 +37,9 @@ function App() {
       <h2 className="mt-5 text-2xl font-bold underline">Blog Posts</h2>
       <TagFilter
         tags={uniqueTags}
-        selectedTag={selectedTag}
-        onTagSelect={(tag) => setSelectedTag(tag)}
-        onClear={() => setSelectedTag(null)}
+        selectedTags={selectedTags}
+        onTagSelect={toggleTag}
+        onClear={() => setSelectedTags([])}
       />
 
       <PostList posts={filteredPosts} />
