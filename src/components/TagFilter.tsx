@@ -1,13 +1,13 @@
 type TagFilterProps = {
   tags: string[];
-  selectedTag: string | null;
+  selectedTags: string[];
   onTagSelect: (tag: string) => void;
   onClear: () => void;
 };
 
 export default function TagFilter({
   tags,
-  selectedTag,
+  selectedTags,
   onTagSelect,
   onClear,
 }: TagFilterProps) {
@@ -17,7 +17,7 @@ export default function TagFilter({
         <li key={tag}>
           <button
             type="button"
-            aria-pressed={selectedTag === tag}
+            aria-pressed={selectedTags.includes(tag)}
             onClick={() => onTagSelect(tag)}
             className="aria-pressed:text-red"
           >
@@ -27,7 +27,7 @@ export default function TagFilter({
       ))}
       <li>
         <button
-          className={selectedTag === null ? "text-text" : "bg-red"}
+          className={selectedTags.length === 0 ? "text-text" : "bg-red"}
           type="button"
           onClick={onClear}
         >
