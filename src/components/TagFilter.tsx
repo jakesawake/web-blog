@@ -1,14 +1,14 @@
 type TagFilterProps = {
   tags: string[];
   selectedTags: string[];
-  onTagSelect: (tag: string) => void;
+  onTagToggle: (tag: string) => void;
   onClear: () => void;
 };
 
 export default function TagFilter({
   tags,
   selectedTags,
-  onTagSelect,
+  onTagToggle,
   onClear,
 }: TagFilterProps) {
   return (
@@ -18,7 +18,7 @@ export default function TagFilter({
           <button
             type="button"
             aria-pressed={selectedTags.includes(tag)}
-            onClick={() => onTagSelect(tag)}
+            onClick={() => onTagToggle(tag)}
             className="aria-pressed:text-red"
           >
             {tag}
