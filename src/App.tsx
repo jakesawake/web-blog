@@ -7,6 +7,7 @@ import { useState } from "react";
 
 function App() {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [searchString, setSearchString] = useState("");
 
   const filteredPosts = posts.filter((post) =>
     selectedTags.every((tag) => post.tags?.includes(tag)),
