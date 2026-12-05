@@ -1,20 +1,36 @@
 import type { ReactNode } from "react";
+import { useState, useEffect } from "react";
 import { FaGithub, FaCode, FaLinkedin } from "react-icons/fa";
+import type { Theme } from "../types/theme";
+import ToggleTheme from "./ToggleTheme";
 
 type LayoutProps = {
   children: ReactNode;
 };
 
 export default function Layout({ children }: LayoutProps) {
+  const [theme, setTheme] = useState<Theme>("dark");
+
+  const flipTheme = (current: Theme) =>
+    current === "light" ? "dark" : "light";
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
   return (
-    <div className="min-h-screen bg-canvas text-text">
-      <header className="fixed flex w-full items-center justify-between border-b border-divider bg-canvas p-2">
-        <a aria-label="Home" className="text-red" href="/">
+    <div className="min-h-screen bg-background text-text">
+      <header className="fixed flex w-full items-center justify-between border-b border-divider bg-background p-2">
+        <a aria-label="Home" className="text-icon" href="/">
           <FaCode className="size-10" />
         </a>
         <div className="flex gap-4">
+          <ToggleTheme
+            theme={theme}
+            onThemeToggle={() => setTheme(flipTheme)}
+          />
           <a
-            className="text-red"
+            className="text-icon"
             aria-label="LinkedIn Profile"
             href="https://www.linkedin.com/in/jake-canlas-bb15431a2"
             target="_blank"
@@ -23,7 +39,7 @@ export default function Layout({ children }: LayoutProps) {
             <FaLinkedin className="size-10" />
           </a>
           <a
-            className="text-red"
+            className="text-icon"
             aria-label="Github Profile"
             href="https://github.com/jakesawake"
             target="_blank"
