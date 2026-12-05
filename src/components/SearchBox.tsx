@@ -9,7 +9,7 @@ export default function SearchBox({
   placeholder,
 }: SearchBoxProps) {
   return (
-    <search>
+    <search className="flex gap-3">
       <label htmlFor="post-search">Search</label>
       <input
         id="post-search"
@@ -17,6 +17,7 @@ export default function SearchBox({
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
         placeholder={placeholder}
+        className="border border-red"
       />
     </search>
   );
