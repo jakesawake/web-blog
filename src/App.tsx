@@ -3,6 +3,7 @@ import PostList from "./components/PostList.tsx";
 import Layout from "./components/Layout.tsx";
 import TagFilter from "./components/TagFilter.tsx";
 import headshot from "./assets/XBASE-headshot.png";
+import SearchBox from "./components/SearchBox.tsx";
 import { useState } from "react";
 
 function App() {
@@ -19,6 +20,8 @@ function App() {
     );
   }
 
+  console.log(searchString);
+
   return (
     <Layout>
       <img
@@ -34,13 +37,19 @@ function App() {
         </p>
       </section>
       <h2 className="mt-5 text-2xl font-bold underline">Blog Posts</h2>
-      <TagFilter
-        tags={uniqueTags}
-        selectedTags={selectedTags}
-        onTagToggle={toggleTag}
-        onClear={() => setSelectedTags([])}
-      />
-
+      <div className="my-5 flex flex-col gap-4">
+        <SearchBox
+          query={searchString}
+          onQueryChange={setSearchString}
+          placeholder="Search for posts here!"
+        />
+        <TagFilter
+          tags={uniqueTags}
+          selectedTags={selectedTags}
+          onTagToggle={toggleTag}
+          onClear={() => setSelectedTags([])}
+        />
+      </div>
       <PostList posts={filteredPosts} />
     </Layout>
   );
