@@ -10,17 +10,22 @@ function App() {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [searchString, setSearchString] = useState("");
 
-  const filteredPosts = posts.filter((post) =>
-    selectedTags.every((tag) => post.tags?.includes(tag)),
-  );
+  const cleanSearchString = searchString.toLowerCase().trim();
+
+  const filteredPosts = posts.filter((post) => {
+    const matchesTags = selectedTags.every((tag) => post.tags?.includes(tag));
+    const matchesSearch =
+      post.title.toLowerCase().includes(cleanSearchString) ||
+      post.body.toLowerCase().includes(cleanSearchString);
+
+    return matchesTags && matchesSearch;
+  });
 
   function toggleTag(tag: string) {
     setSelectedTags((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
     );
   }
-
-  console.log(searchString);
 
   return (
     <Layout>
