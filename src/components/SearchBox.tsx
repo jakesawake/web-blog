@@ -17,7 +17,7 @@ export default function SearchBox({
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
         placeholder={placeholder}
-        className="border border-red"
+        className="border border-reset p-2"
       />
     </search>
   );
