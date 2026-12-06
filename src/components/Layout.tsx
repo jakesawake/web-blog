@@ -13,7 +13,10 @@ type LayoutProps = {
 export default function Layout({ children }: LayoutProps) {
   const [theme, setTheme] = useState<Theme>(() => {
     const value = localStorage.getItem(STORAGE_KEYS.THEME);
-    return isTheme(value) ? value : "light";
+    const osTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+    return isTheme(value) ? value : osTheme;
   });
 
   useEffect(() => {
