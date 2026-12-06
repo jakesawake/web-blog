@@ -3,19 +3,22 @@ import { useState, useEffect } from "react";
 import { FaGithub, FaCode, FaLinkedin } from "react-icons/fa";
 import type { Theme } from "../types/theme";
 import ToggleTheme from "./ToggleTheme";
+import { STORAGE_KEYS } from "../constants";
+import { flipTheme, isTheme } from "../utils/theme";
 
 type LayoutProps = {
   children: ReactNode;
 };
 
 export default function Layout({ children }: LayoutProps) {
-  const [theme, setTheme] = useState<Theme>("dark");
-
-  const flipTheme = (current: Theme) =>
-    current === "light" ? "dark" : "light";
+  const [theme, setTheme] = useState<Theme>(() => {
+    const value = localStorage.getItem(STORAGE_KEYS.THEME);
+    return isTheme(value) ? value : "light";
+  });
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem(STORAGE_KEYS.THEME, theme);
   }, [theme]);
 
   return (
