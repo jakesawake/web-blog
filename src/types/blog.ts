@@ -12,4 +12,5 @@ export type Post = {
   tags?: string[];
   readingTime?: number;
   author: Author;
+  slug: string;
 };

@@ -19,6 +19,7 @@ export const posts: Post[] = [
     tags: ["#Tech", "#Vim"],
     readingTime: 5,
     author: defaultAuthor,
+    slug: "why-i-use-neovim",
   },
   {
     id: 2,
@@ -29,6 +30,7 @@ export const posts: Post[] = [
     tags: ["#Tech", "#Keyboards", "#Discussion"],
     readingTime: 10,
     author: defaultAuthor,
+    slug: "the-corne-keyboard",
   },
   {
     id: 3,
@@ -39,6 +41,7 @@ export const posts: Post[] = [
     tags: ["#Cars", "#Engineering", "#Discussion"],
     readingTime: 15,
     author: defaultAuthor,
+    slug: "gr-corolla-review",
   },
 ];
 
