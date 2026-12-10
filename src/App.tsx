@@ -9,7 +9,7 @@ function App() {
     <Layout>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/posts/:slug" element={<PostPage />} />
+        <Route path="/posts/:postSlug" element={<PostPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
