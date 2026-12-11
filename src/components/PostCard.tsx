@@ -1,25 +1,15 @@
 import type { Post } from "../types/blog";
-import { PLACEHOLDER_IMAGE } from "../constants";
+import {
+  PLACEHOLDER_IMAGE,
+  READING_TIME_FALLBACK,
+  TAGS_UNAVAILABLE_FALLBACK,
+} from "../constants";
 import AuthorBadge from "./AuthorBadge";
+import { formatDate, formatReadingTime } from "../utils/format";
 
 type PostCardProps = {
   post: Post;
 };
-
-const READING_TIME_FALLBACK = "Reading time unavailable";
-
-const TAGS_UNAVAILABLE_FALLBACK = "No tags";
-
-function formatReadingTime(totalMin: number): string {
-  const hours = Math.floor(totalMin / 60);
-  const minutes = totalMin % 60;
-
-  return hours === 0
-    ? `${minutes}m`
-    : minutes === 0
-      ? `${hours}h`
-      : `${hours}h ${minutes}m`;
-}
 
 export default function PostCard({ post }: PostCardProps) {
   return (
@@ -32,7 +22,7 @@ export default function PostCard({ post }: PostCardProps) {
       <div className="flex flex-col gap-4">
         <h2 className="text-xl font-bold">{post.title}</h2>
         <p>{post.body}</p>
-        <time dateTime={post.date}>Published: {post.date}</time>
+        <time dateTime={post.date}>Published: {formatDate(post.date)}</time>
         <div>
           <em>Tags: </em>
           {post.tags?.join(", ") || TAGS_UNAVAILABLE_FALLBACK}
