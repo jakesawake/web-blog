@@ -1,6 +1,13 @@
 import { useParams } from "react-router";
 import { posts } from "../data/posts";
+import {
+  PLACEHOLDER_IMAGE,
+  READING_TIME_FALLBACK,
+  TAGS_UNAVAILABLE_FALLBACK,
+} from "../constants";
+import AuthorBadge from "../components/AuthorBadge";
 import NotFound from "./NotFound";
+import { formatReadingTime, formatDate } from "../utils/format";
 
 export default function PostPage() {
   const { postSlug } = useParams();
@@ -10,5 +17,34 @@ export default function PostPage() {
   if (!post) {
     return <NotFound />;
   }
-  return <div>{post.title}</div>;
+
+  return (
+    <div className="flex flex-col gap-5">
+      <img
+        src={post.coverImage || PLACEHOLDER_IMAGE}
+        className="h-auto w-125 rounded-2xl object-cover"
+        alt={`${post.title} image`}
+      />
+      <div>
+        <em>Tags: </em>
+        {post.tags?.join(", ") || TAGS_UNAVAILABLE_FALLBACK}
+      </div>
+      <h1 className="w-fit border-b-2 border-divider pb-2 text-3xl">
+        {post.title}
+      </h1>
+      <div className="flex flex-wrap items-center gap-2">
+        <AuthorBadge author={post.author} />
+        <span aria-hidden="true">{"\u00B7"}</span>
+        <time dateTime={post.date}>Published: {formatDate(post.date)}</time>
+        <span aria-hidden="true">{"\u00B7"}</span>
+        <span>
+          Reading time:{" "}
+          {post.readingTime != null
+            ? formatReadingTime(post.readingTime)
+            : READING_TIME_FALLBACK}
+        </span>
+      </div>
+      <p>{post.body}</p>
+    </div>
+  );
 }
