@@ -44,7 +44,7 @@ export default function PostPage() {
             : READING_TIME_FALLBACK}
         </span>
       </div>
-      <p>{post.body}</p>
+      <p>{post.summary}</p>
     </div>
   );
 }

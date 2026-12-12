@@ -15,7 +15,7 @@ export default function HomePage() {
     const matchesTags = selectedTags.every((tag) => post.tags?.includes(tag));
     const matchesSearch =
       post.title.toLowerCase().includes(cleanSearchString) ||
-      post.body.toLowerCase().includes(cleanSearchString);
+      post.summary.toLowerCase().includes(cleanSearchString);
 
     return matchesTags && matchesSearch;
   });

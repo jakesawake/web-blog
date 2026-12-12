@@ -7,7 +7,7 @@ export type Post = {
   id: number;
   title: string;
   coverImage?: string;
-  body: string;
+  summary: string;
   date: string;
   tags?: string[];
   readingTime?: number;

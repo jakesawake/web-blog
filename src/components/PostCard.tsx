@@ -29,7 +29,7 @@ export default function PostCard({ post }: PostCardProps) {
             {post.title}
           </Link>
         </h2>
-        <p>{post.body}</p>
+        <p>{post.summary}</p>
         <time dateTime={post.date}>Published: {formatDate(post.date)}</time>
         <div>
           <em>Tags: </em>

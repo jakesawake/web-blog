@@ -14,7 +14,8 @@ export const posts: Post[] = [
     id: 1,
     title: "Why I use Neovim",
     coverImage: neovimImg,
-    body: "Neovim lets you edit code quickly without lifting your hands from the keyboard, keeping you in a fast, uninterrupted flow. Find out how I use it in this post!",
+    summary:
+      "Neovim is a fast, open-source, keyboard-driven text editor forked from Vim in 2014. It uses modal editing (such as Normal, Insert, Visual, and Command modes) and supports Lua scripting, asynchronous plugins, and built-in Language Server Protocol (LSP) features. Learn more about my config in this post!",
     date: "2026-11-01",
     tags: ["#Tech", "#Vim"],
     readingTime: 5,
@@ -25,7 +26,8 @@ export const posts: Post[] = [
     id: 2,
     title: "The Corne Keyboard",
     coverImage: corneImg,
-    body: "A Corne keyboard keeps every key within a single finger’s reach, drastically reducing hand strain and wrist movement. Find out where I got mine from in this post!",
+    summary:
+      "A look at the Corne keyboard, a compact, 42-key split mechanical board built for ergonomics and efficiency. By ditching traditional outer rows and relying on customizable thumb clusters and layers, it keeps every key within a single finger's reach. Want to know where I got mine and what my config looks like? Check out this post!",
     date: "2026-11-05",
     tags: ["#Tech", "#Keyboards", "#Discussion"],
     readingTime: 10,
@@ -36,7 +38,8 @@ export const posts: Post[] = [
     id: 3,
     title: "An all wheel drive rally car is... a corolla!?",
     coverImage: grCorollaImg,
-    body: "A Toyota GR Corolla gives you rally-bred, turbocharged performance in a practical daily hatchback. Want to know how it's been living with mine? Check out this post!",
+    summary:
+      "I bought my 2026 Toyota GR Corolla because I wanted a car that refuses to compromise between raw driving fun and everyday practicality. Coming from a rear-wheel-drive sports coupe, I needed something that could handle all four seasons without giving up the engagement of a manual transmission or sharp handling. Find out about the little (or big) things I love about my GR Corolla in this post!",
     date: "2026-11-20",
     tags: ["#Cars", "#Engineering", "#Discussion"],
     readingTime: 15,
