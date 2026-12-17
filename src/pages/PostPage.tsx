@@ -9,6 +9,12 @@ import AuthorBadge from "../components/AuthorBadge";
 import NotFound from "./NotFound";
 import { formatReadingTime, formatDate } from "../utils/format";
 
+const mdFiles = import.meta.glob<string>("../content/*.md", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
+
 export default function PostPage() {
   const { postSlug } = useParams();
 
@@ -17,6 +23,10 @@ export default function PostPage() {
   if (!post) {
     return <NotFound />;
   }
+
+  const postKey = `../content/${post.slug}.md`;
+
+  const postMd: string | undefined = mdFiles[postKey];
 
   return (
     <div className="flex flex-col gap-5">
@@ -44,7 +54,7 @@ export default function PostPage() {
             : READING_TIME_FALLBACK}
         </span>
       </div>
-      <p>{post.summary}</p>
+      {postMd ? <div>{postMd}</div> : <p>Unable to load post content</p>}
     </div>
   );
 }
