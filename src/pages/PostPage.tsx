@@ -8,6 +8,7 @@ import {
 import AuthorBadge from "../components/AuthorBadge";
 import NotFound from "./NotFound";
 import { formatReadingTime, formatDate } from "../utils/format";
+import MarkdownContent from "../components/MarkdownContent";
 
 const mdFiles = import.meta.glob<string>("../content/*.md", {
   eager: true,
@@ -29,7 +30,7 @@ export default function PostPage() {
   const postMd: string | undefined = mdFiles[postKey];
 
   return (
-    <div className="flex flex-col gap-5">
+    <article className="flex flex-col gap-5">
       <img
         src={post.coverImage || PLACEHOLDER_IMAGE}
         className="h-auto w-125 rounded-2xl object-cover"
@@ -54,7 +55,11 @@ export default function PostPage() {
             : READING_TIME_FALLBACK}
         </span>
       </div>
-      {postMd ? <div>{postMd}</div> : <p>Unable to load post content</p>}
-    </div>
+      {postMd ? (
+        <MarkdownContent content={postMd} />
+      ) : (
+        <p>Unable to load post content</p>
+      )}
+    </article>
   );
 }
