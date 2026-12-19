@@ -24,7 +24,7 @@ export default function PostCard({ post }: PostCardProps) {
         <h2 className="text-xl font-bold">
           <Link
             to={`/posts/${post.slug}`}
-            className="outline-hidden group-hover:text-red after:absolute after:-inset-3 after:rounded-2xl after:border-2 after:border-transparent focus-visible:after:border-red"
+            className="outline-hidden group-hover:text-accent after:absolute after:-inset-3 after:rounded-2xl after:border-2 after:border-transparent focus-visible:after:border-accent"
           >
             {post.title}
           </Link>

@@ -19,7 +19,7 @@ export default function TagFilter({
             type="button"
             aria-pressed={selectedTags.includes(tag)}
             onClick={() => onTagToggle(tag)}
-            className="aria-pressed:text-red"
+            className="aria-pressed:text-accent aria-pressed:underline"
           >
             {tag}
           </button>
@@ -27,7 +27,11 @@ export default function TagFilter({
       ))}
       <li>
         <button
-          className={selectedTags.length === 0 ? "text-text" : "bg-red"}
+          className={
+            selectedTags.length === 0
+              ? "text-text"
+              : "bg-accent text-background"
+          }
           type="button"
           onClick={onClear}
         >

@@ -8,7 +8,7 @@ type MarkdownContentProps = {
 
 export default function MarkdownContent({ content }: MarkdownContentProps) {
   return (
-    <div>
+    <div className="prose">
       <ReactMarkdown
         skipHtml
         remarkPlugins={[[remarkToc, { maxDepth: 3, tight: true }]]}

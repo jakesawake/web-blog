@@ -1,19 +1,28 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
   --color-background: #121212;
   --color-text: #e4e4e4;
   --color-icon: #ffffff;
-  --color-red: #ff6363;
+  --color-accent: #94a3b8;
   --color-divider: #1f2937;
   --color-reset: #ffffff;
+  --color-links: #f3f4f6;
 }
 
 html[data-theme="light"] {
   --color-background: #fafafa;
   --color-text: #000000;
   --color-icon: #000000;
-  --color-red: #ff6363;
+  --color-accent: #475569;
   --color-divider: #000000;
   --color-reset: #000000;
+  --color-links: #111827;
+}
+
+.prose {
+  --tw-prose-links: var(--color-links);
+  --tw-prose-headings: var(--color-text);
+  --tw-prose-body: var(--color-text);
 }
