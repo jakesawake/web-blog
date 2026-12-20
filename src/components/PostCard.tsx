@@ -1,4 +1,4 @@
-import type { Post } from "../types/blog";
+import type { PostPreview } from "../types/blog";
 import {
   PLACEHOLDER_IMAGE,
   TAGS_UNAVAILABLE_FALLBACK,
@@ -9,7 +9,7 @@ import { formatDate, formatReadingTime } from "../utils/format";
 import { Link } from "react-router";
 
 type PostCardProps = {
-  post: Post;
+  post: PostPreview;
 };
 
 export default function PostCard({ post }: PostCardProps) {

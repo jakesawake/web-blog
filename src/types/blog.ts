@@ -14,3 +14,15 @@ export type Post = {
   author: Author;
   slug: string;
 };
+
+export type PostPreview = Pick<
+  Post,
+  | "title"
+  | "slug"
+  | "coverImage"
+  | "date"
+  | "tags"
+  | "readingTime"
+  | "author"
+  | "summary"
+>;
