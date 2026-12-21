@@ -4,6 +4,7 @@ import PostList from "../components/PostList.tsx";
 import TagFilter from "../components/TagFilter.tsx";
 import headshot from "../assets/XBASE-headshot.png";
 import SearchBox from "../components/SearchBox.tsx";
+import { toggleItem } from "../utils/array.ts";
 
 export default function HomePage() {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -21,10 +22,9 @@ export default function HomePage() {
   });
 
   function toggleTag(tag: string) {
-    setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
-    );
+    setSelectedTags((prev) => toggleItem(prev, tag));
   }
+
   return (
     <>
       <img
