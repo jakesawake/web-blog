@@ -6,16 +6,23 @@
     <title>web-blog</title>
     <script>
       (function () {
-        const value = localStorage.getItem("theme"); // keep in sync with STORAGE_KEYS
         const osTheme = window.matchMedia("(prefers-color-scheme: dark)")
           .matches
           ? "dark"
           : "light";
-        const isTheme = value === "light" || value === "dark";
-        document.documentElement.setAttribute(
-          "data-theme",
-          isTheme ? value : osTheme,
-        );
+
+        let theme = osTheme;
+
+        try {
+          const rawValue = localStorage.getItem("theme"); // keep in sync with STORAGE_KEYS
+          const parsedValue = JSON.parse(rawValue);
+          if (parsedValue === "light" || parsedValue === "dark") {
+            theme = parsedValue;
+          }
+        } catch (error) {
+          console.log(error);
+        }
+        document.documentElement.setAttribute("data-theme", theme);
       })();
     </script>
   </head>

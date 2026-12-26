@@ -1,28 +1,25 @@
 import type { ReactNode } from "react";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { FaGithub, FaCode, FaLinkedin } from "react-icons/fa";
-import type { Theme } from "../types/theme";
 import ToggleTheme from "./ToggleTheme";
 import { STORAGE_KEYS } from "../constants";
-import { flipTheme, isTheme } from "../utils/theme";
+import { flipTheme, isTheme, getOsTheme } from "../utils/theme";
 import { Link } from "react-router";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 
 type LayoutProps = {
   children: ReactNode;
 };
 
 export default function Layout({ children }: LayoutProps) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const value = localStorage.getItem(STORAGE_KEYS.THEME);
-    const osTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-    return isTheme(value) ? value : osTheme;
-  });
+  const [theme, setTheme] = useLocalStorage(
+    STORAGE_KEYS.THEME,
+    isTheme,
+    getOsTheme(),
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem(STORAGE_KEYS.THEME, theme);
   }, [theme]);
 
   return (
