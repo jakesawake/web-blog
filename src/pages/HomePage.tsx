@@ -1,10 +1,11 @@
 import { uniqueTags, posts } from "../data/posts";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PostList from "../components/PostList.tsx";
 import TagFilter from "../components/TagFilter.tsx";
 import headshot from "../assets/XBASE-headshot.png";
 import SearchBox from "../components/SearchBox.tsx";
 import { toggleItem } from "../utils/array.ts";
+import { isPost } from "../utils/blog.ts";
 
 export default function HomePage() {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -24,6 +25,27 @@ export default function HomePage() {
   function toggleTag(tag: string) {
     setSelectedTags((prev) => toggleItem(prev, tag));
   }
+
+  useEffect(() => {
+    async function getPosts() {
+      try {
+        const response = await fetch("/posts.json");
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data: unknown = await response.json();
+        if (Array.isArray(data)) {
+          for (const d of data) {
+            const checked = isPost(d);
+            console.log(checked);
+          }
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    }
+    getPosts();
+  }, []);
 
   return (
     <>
