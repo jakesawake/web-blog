@@ -47,7 +47,3 @@ export const posts: Post[] = [
     slug: "gr-corolla-review",
   },
 ];
-
-const uniqueTags = [...new Set(posts.flatMap((post) => post.tags ?? []))];
-
-export { uniqueTags };

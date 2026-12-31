@@ -1,4 +1,3 @@
-import { uniqueTags, posts } from "../data/posts";
 import { useEffect, useState } from "react";
 import PostList from "../components/PostList.tsx";
 import TagFilter from "../components/TagFilter.tsx";
@@ -6,10 +5,13 @@ import headshot from "../assets/XBASE-headshot.png";
 import SearchBox from "../components/SearchBox.tsx";
 import { toggleItem } from "../utils/array.ts";
 import { isPost } from "../utils/blog.ts";
+import { getUniqueTags } from "../utils/tags.ts";
+import type { Post } from "../types/blog.ts";
 
 export default function HomePage() {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [searchString, setSearchString] = useState("");
+  const [posts, setPosts] = useState<Post[]>([]);
 
   const cleanSearchString = searchString.toLowerCase().trim();
 
@@ -35,9 +37,11 @@ export default function HomePage() {
         }
         const data: unknown = await response.json();
         if (Array.isArray(data)) {
-          for (const d of data) {
-            const checked = isPost(d);
-            console.log(checked);
+          const validPosts = data.filter((post) => isPost(post));
+          setPosts(validPosts);
+          const droppedCount = data.length - validPosts.length;
+          if (droppedCount > 0) {
+            console.warn(`Dropped ${droppedCount} post(s) from /posts.json`);
           }
         }
       } catch (error) {
@@ -69,7 +73,7 @@ export default function HomePage() {
           placeholder="Search for posts here!"
         />
         <TagFilter
-          tags={uniqueTags}
+          tags={getUniqueTags(posts)}
           selectedTags={selectedTags}
           onTagToggle={toggleTag}
           onClear={() => setSelectedTags([])}
